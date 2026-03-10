@@ -1,0 +1,368 @@
+/* ================= LIVE CHAT PAGE ================= */
+
+.livechat-page{
+
+  min-height:100vh;
+
+  padding:80px 40px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(rgba(15,28,46,0.9),rgba(15,28,46,0.9)),
+  url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+
+  background-size:cover;
+  background-position:center;
+
+  color:white;
+
+}
+
+
+/* ================= TITLE ================= */
+
+.livechat-page h1{
+
+  font-size:40px;
+
+  margin-bottom:10px;
+
+  background:linear-gradient(90deg,#4da8ff,#00e0ff);
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+}
+
+.livechat-page p{
+
+  color:#cbd5f5;
+
+  margin-bottom:50px;
+
+  font-size:18px;
+
+}
+
+
+/* ================= GRID ================= */
+
+.students-grid{
+
+  max-width:1100px;
+
+  margin:auto;
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+  gap:30px;
+
+}
+
+
+/* ================= CARD ================= */
+
+.student-card{
+
+  background:rgba(255,255,255,0.95);
+
+  padding:30px;
+
+  border-radius:20px;
+
+  text-align:center;
+
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+
+  transition:0.35s;
+
+  position:relative;
+
+  overflow:hidden;
+
+}
+
+
+/* Glow background */
+
+.student-card::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:180px;
+  height:180px;
+
+  background:rgba(22,163,74,0.1);
+
+  border-radius:50%;
+
+  top:-60px;
+  right:-60px;
+
+}
+
+
+/* Hover effect */
+
+.student-card:hover{
+
+  transform:translateY(-10px) scale(1.03);
+
+  box-shadow:0 30px 60px rgba(0,0,0,0.2);
+
+}
+
+
+/* ================= PROFILE IMAGE ================= */
+
+.student-card img{
+
+  width:90px;
+  height:90px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  margin-bottom:15px;
+
+  border:4px solid #22c55e;
+
+}
+
+
+/* ================= NAME ================= */
+
+.student-card h3{
+
+  font-size:20px;
+
+  margin-bottom:6px;
+
+  color:#15803d;
+
+}
+
+
+/* ================= COURSE ================= */
+
+.student-card p{
+
+  font-size:14px;
+
+  color:#64748b;
+
+  margin-bottom:20px;
+
+}
+
+
+/* ================= CONNECT BUTTON ================= */
+
+.connect-btn{
+
+  padding:10px 22px;
+
+  border:none;
+
+  border-radius:25px;
+
+  font-weight:600;
+
+  color:white;
+
+  cursor:pointer;
+
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+
+  transition:0.3s;
+
+}
+
+.connect-btn:hover{
+
+  transform:translateY(-2px);
+
+  background:linear-gradient(135deg,#16a34a,#15803d);
+
+}
+
+
+/* Requested state */
+
+.connect-btn.requested{
+
+  background:#10b981;
+
+  cursor:not-allowed;
+
+}
+
+
+/* Disabled */
+
+.connect-btn:disabled{
+
+  opacity:0.8;
+
+}
+
+
+/* ================= LOADING ANIMATION ================= */
+
+.connect-btn.loading{
+
+  background:#94a3b8;
+
+}
+.back-home-btn{
+
+position:absolute;
+
+top:30px;
+left:30px;
+
+padding:10px 18px;
+
+border:none;
+border-radius:25px;
+
+background:#22c55e;
+color:white;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.back-home-btn:hover{
+
+background:#16a34a;
+
+transform:translateY(-2px);
+
+}
+/* CHAT NAVBAR */
+
+.chat-navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+/* SEARCH BAR */
+
+.search-container{
+  display:flex;
+  align-items:center;
+  background:white;
+  border-radius:30px;
+  padding:5px 10px;
+  width:40px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.search-container.active{
+  width:250px;
+}
+
+.search-input{
+  border:none;
+  outline:none;
+  flex:1;
+  padding:5px;
+}
+
+.search-icon{
+  border:none;
+  background:none;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* ================= NAVBAR ================= */
+
+.chat-navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:40px;
+}
+
+/* CENTER SEARCH */
+
+.nav-center{
+  flex:1;
+  display:flex;
+  justify-content:center;
+}
+
+/* ================= SEARCH BAR ================= */
+
+.search-container{
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:45px;
+  height:42px;
+  border-radius:25px;
+  background:#1f3b73;
+  overflow:hidden;
+  transition:width 0.4s ease;
+  box-shadow:0 6px 20px rgba(0,0,0,0.25);
+}
+
+/* EXPAND SEARCH */
+
+.search-container.active{
+  width:320px;
+}
+
+/* INPUT */
+
+.search-input{
+  border:none;
+  outline:none;
+  background:transparent;
+ 
+  width:100%;
+  padding:0 15px;
+  font-size:14px;
+  opacity:0;
+  transition:opacity 0.3s ease;
+}
+
+/* SHOW INPUT WHEN ACTIVE */
+
+.search-container.active .search-input{
+  opacity:1;
+}
+
+/* ICON */
+
+.search-icon{
+  position:absolute;
+  right:10px;
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  border-radius: 50px;
+}
+
+/* PLACEHOLDER COLOR */
+
+.search-input::placeholder{
+  color:black;
+}

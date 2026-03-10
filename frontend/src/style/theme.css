@@ -1,0 +1,207 @@
+/* ================= GLOBAL TRANSITION ================= */
+
+body, .top-navbar, .nav-button, .profile-card,
+.login-card, .register-card, .student-card,
+input, textarea, button, footer {
+  transition: all 0.3s ease;
+}
+
+
+/* ===================================================== */
+/* 🌊 OCEAN THEME (DEFAULT) */
+/* ===================================================== */
+
+[data-theme="ocean"] body {
+  background: linear-gradient(135deg,#0ea5e9,#22c55e);
+  color: white;
+}
+
+[data-theme="ocean"] .top-navbar {
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="ocean"] .nav-button {
+  border: 1px solid white;
+  color: white;
+  background: transparent;
+}
+
+[data-theme="ocean"] .nav-button:hover {
+  background: white;
+  color: #0ea5e9;
+}
+
+[data-theme="ocean"] .profile-card,
+[data-theme="ocean"] .login-card,
+[data-theme="ocean"] .register-card,
+[data-theme="ocean"] .student-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  color: white;
+}
+
+[data-theme="ocean"] input,
+[data-theme="ocean"] textarea {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 1px solid white;
+}
+
+[data-theme="ocean"] .interactive-footer {
+  background: rgba(0,0,0,0.3);
+  color: white;
+}
+
+
+/* ===================================================== */
+/* 🌙 DARK THEME */
+/* ===================================================== */
+
+[data-theme="dark"] body {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .top-navbar {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+[data-theme="dark"] .nav-button {
+  border: 1px solid #f1f5f9;
+  color: #f1f5f9;
+  background: transparent;
+}
+
+[data-theme="dark"] .nav-button:hover {
+  background: #22c55e;
+  color: white;
+}
+
+[data-theme="dark"] .profile-card,
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .register-card,
+[data-theme="dark"] .student-card {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea {
+  background: #334155;
+  color: #f1f5f9;
+  border: 1px solid #22c55e;
+}
+
+[data-theme="dark"] .interactive-footer {
+  background: #020617;
+  color: #f1f5f9;
+}
+
+
+/* ===================================================== */
+/* 🌞 LIGHT THEME */
+/* ===================================================== */
+
+[data-theme="light"] body {
+  background: #ffffff;
+  color: #1f2937;
+}
+
+[data-theme="light"] .top-navbar {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .nav-button {
+  border: 1px solid #1f2937;
+  color: #1f2937;
+  background: transparent;
+}
+
+[data-theme="light"] .nav-button:hover {
+  background: #16a34a;
+  color: white;
+}
+
+[data-theme="light"] .profile-card,
+[data-theme="light"] .login-card,
+[data-theme="light"] .register-card,
+[data-theme="light"] .student-card {
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+[data-theme="light"] input,
+[data-theme="light"] textarea {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #16a34a;
+}
+
+[data-theme="light"] .interactive-footer {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+
+/* ===================================================== */
+/* 🌟 THEME BUTTON */
+/* ===================================================== */
+
+.theme-toggle-btn{
+  font-size:22px;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  margin-right:20px;
+  transition:transform 0.3s ease;
+}
+
+.theme-toggle-btn:hover{
+  transform:scale(1.2);
+}
+
+
+/* ===================================================== */
+/* PROFILE IMAGE */
+/* ===================================================== */
+
+.nav-profile-img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  cursor:pointer;
+}
+
+
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+.interactive-footer{
+  padding:30px;
+  text-align:center;
+}
+
+.footer-logo{
+  font-size:22px;
+  font-weight:bold;
+}
+
+.footer-tagline{
+  margin-top:5px;
+}
+
+.footer-hover-text{
+  margin-top:10px;
+  font-size:14px;
+  opacity:0.8;
+}
+
+.footer-bottom{
+  margin-top:20px;
+  font-size:13px;
+}
