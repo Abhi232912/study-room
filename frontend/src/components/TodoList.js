@@ -1,51 +1,114 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../style/todolist.css";
 
-function TodoList({setCurrentPage}) {
+function TodoList({ setCurrentPage }) {
 
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
 
-  const addTask = () => {
+  const user = JSON.parse(localStorage.getItem("user"));
 
-    if(title === "" || startTime === "" || endTime === "") return;
+  useEffect(() => {
 
-    const newTask = {
-      id: Date.now(),
-      title,
-      startTime,
-      endTime,
-      completed:false
-    };
+    fetch(`http://localhost:5000/api/tasks/${user.id}`)
+      .then(res => res.json())
+      .then(data => {
 
-    setTasks([...tasks, newTask]);
+        if (data.success) {
+          setTasks(data.tasks);
+        }
+
+      });
+
+  }, []);
+
+  const addTask = async () => {
+
+    if (title === "" || startTime === "" || endTime === "") return;
+
+    const res = await fetch("http://localhost:5000/api/tasks", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        userId: user.id,
+        title,
+        startTime,
+        endTime
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+
+      const newTask = {
+        id: Date.now(),
+        title,
+        start_time: startTime,
+        end_time: endTime,
+        completed: false
+      };
+
+      setTasks([...tasks, newTask]);
+
+    }
 
     setTitle("");
     setStartTime("");
     setEndTime("");
+
   };
 
-  const toggleTask = (id) => {
+  const toggleTask = async (id, currentStatus) => {
 
-    setTasks(
-      tasks.map(task =>
-        task.id === id
-        ? {...task, completed: !task.completed}
-        : task
-      )
-    );
+    const newStatus = !currentStatus;
+
+    const res = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        completed: newStatus
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+
+      setTasks(
+        tasks.map(task =>
+          task.id === id
+            ? { ...task, completed: newStatus }
+            : task
+        )
+      );
+
+    }
+
   };
 
-  const deleteTask = (id) => {
+  const deleteTask = async (id) => {
 
-    setTasks(tasks.filter(task => task.id !== id));
+    const res = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+      method: "DELETE"
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      setTasks(tasks.filter(task => task.id !== id));
+    }
 
   };
 
   return (
-    
+
 
     <div className="todo-page">
 
@@ -57,19 +120,19 @@ function TodoList({setCurrentPage}) {
           type="text"
           placeholder="Task title..."
           value={title}
-          onChange={(e)=>setTitle(e.target.value)}
+          onChange={(e) => setTitle(e.target.value)}
         />
 
         <input
           type="time"
           value={startTime}
-          onChange={(e)=>setStartTime(e.target.value)}
+          onChange={(e) => setStartTime(e.target.value)}
         />
 
         <input
           type="time"
           value={endTime}
-          onChange={(e)=>setEndTime(e.target.value)}
+          onChange={(e) => setEndTime(e.target.value)}
         />
 
         <button onClick={addTask}>
@@ -97,7 +160,7 @@ function TodoList({setCurrentPage}) {
               <h3>{task.title}</h3>
 
               <p>
-                {task.startTime} - {task.endTime}
+                {task.start_time} - {task.end_time}
               </p>
 
             </div>
@@ -106,14 +169,14 @@ function TodoList({setCurrentPage}) {
 
               <button
                 className="complete"
-                onClick={()=>toggleTask(task.id)}
+                onClick={() => toggleTask(task.id, task.completed)}
               >
                 {task.completed ? "Undo" : "Done"}
               </button>
 
               <button
                 className="delete"
-                onClick={()=>deleteTask(task.id)}
+                onClick={() => deleteTask(task.id)}
               >
                 Delete
               </button>
@@ -125,7 +188,7 @@ function TodoList({setCurrentPage}) {
         ))}
 
       </div>
-         <button
+      <button
         className="back-home-btn"
         onClick={() => setCurrentPage("home")}
       >

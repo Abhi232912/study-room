@@ -1,4 +1,5 @@
 import React from "react";
+import { useState, useEffect } from "react";
 import "../style/skilllearn.css";
 
 function Skills({ setCurrentPage }) {

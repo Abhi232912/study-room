@@ -16,7 +16,7 @@ function Features({ setCurrentPage }) {
         <div
           className="feature-card"
           onClick={() => setCurrentPage("studyroom")}
-          style={{cursor:"pointer"}}
+          style={{ cursor: "pointer" }}
         >
           <FaUsers className="icon" />
           <h3>Study Rooms</h3>
@@ -28,40 +28,48 @@ function Features({ setCurrentPage }) {
         <div
           className="feature-card"
           onClick={() => setCurrentPage("livechat")}
-          style={{cursor:"pointer"}}
+          style={{ cursor: "pointer" }}
         >
           <FaComments className="icon" />
           <h3>Live Chat</h3>
           <p>Discuss topics and share resources in real-time.</p>
         </div>
 
+        {/* feature card */}
+
+        <div
+          className="feature-card"
+          onClick={() => setCurrentPage("students")}
+        >
+          👨‍🎓 Students
+        </div>
 
         {/* Track Progress */}
         <div className="feature-card"
-        onClick={()=>setCurrentPage("todolist")}
-        style={{cursor:"pointer"}}
+          onClick={() => setCurrentPage("todolist")}
+          style={{ cursor: "pointer" }}
         >
           <FaChartLine className="icon" />
           <h3>Track Progress</h3>
           <p>Monitor your study hours and improvement.</p>
         </div>
-      
+
 
         {/*new skills*/}
         <div className="feature-card"
-        onClick={()=>setCurrentPage("skill")}
-        style={{cursor:"pointer"}}
+          onClick={() => setCurrentPage("skill")}
+          style={{ cursor: "pointer" }}
         >
           <FaClock className="icon" />
           <h3>Learn New skill Online</h3>
           <p>Explore and Learn new domains.</p>
         </div>
 
-        
-         {/* Games */}
+
+        {/* Games */}
         <div className="feature-card"
-        onClick={()=>setCurrentPage("game")}
-        style={{cursor:"pointer"}}
+          onClick={() => setCurrentPage("game")}
+          style={{ cursor: "pointer" }}
         >
           <FaClock className="icon" />
           <h3>Games</h3>

@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import "../style/home.css";
 import "../style/theme.css";
+// import Students from "./Students";
 import Features from "./Features";
 
 function Home({ setCurrentPage }) {
@@ -64,6 +65,14 @@ function Home({ setCurrentPage }) {
             {theme === "dark" && "🌙"}
             {theme === "light" && "🌞"}
           </button>
+
+<button onClick={() => setCurrentPage("requests")}>
+Connection Requests
+</button>
+
+<button onClick={() => setCurrentPage("connections")}>
+My Connections
+</button>
 
           {/* PROFILE IMAGE */}
           <div

@@ -7,15 +7,22 @@ import ChatBot from "./components/ChatBot";
 import LiveChat from "./components/LiveChat";
 import Conversation from "./components/Conversation";
 import TodoList from "./components/TodoList";
-import StudyRoom from "./components/StudyRoom";
+
 import Games from "./components/Games";
 import SkillLearn from "./components/SkillLearn";
+import Students from "./components/Students";
+import Requests from "./components/Requests";
+import Connections from "./components/Connections";
+
+import StudyRoom from "./components/StudyRoom";
+import RoomChat from "./components/RoomChat";
 
 function App() {
 
   const [currentPage, setCurrentPage] = useState("register");
   const [currentUser, setCurrentUser] = useState(null);
    const [acceptedUser, setAcceptedUser] = useState(null);
+     const [currentRoom, setCurrentRoom] = useState("");
 
   return (
 
@@ -64,10 +71,7 @@ function App() {
               />
       )}
 
-       {currentPage==="studyroom" &&(
-        <StudyRoom setCurrentPage={setCurrentPage}
-             />
-      )}
+       
       {currentPage==="skill"&&(
         <SkillLearn setCurrentPage={setCurrentPage} />
       )}
@@ -75,7 +79,32 @@ function App() {
         <Games setCurrentPage={setCurrentPage} />
       )}
 
+       {currentPage === "students" && (
+  <Students setCurrentPage={setCurrentPage} />
+)}
+{currentPage === "requests" && (
+  <Requests setCurrentPage={setCurrentPage}/>
+)}
 
+
+{currentPage === "connections" && (
+  <Connections setCurrentPage={setCurrentPage}/>
+)}
+
+{currentPage === "studyroom" && (
+        <StudyRoom
+          setCurrentPage={setCurrentPage}
+          setCurrentRoom={setCurrentRoom} // pass setter
+        />
+      )}
+
+      {currentPage === "roomchat" && (
+        <RoomChat
+          room={currentRoom} // selected room
+          setCurrentPage={setCurrentPage}
+          currentUser={currentUser?.name || "Anonymous"}
+        />
+      )}
 
     </>
 
